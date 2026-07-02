@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ModaVia — Müasir Qadın Geyimləri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#131110;
+    --bg2:#1c1916;
+    --paper:#ece4d3;
+    --paper-dim:rgba(236,228,211,0.6);
+    --gold:#c9a869;
+    --wine:#8a3a3a;
+    --sage:#7c8465;
+    --line:rgba(236,228,211,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--paper);
+    font-family:'Work Sans',sans-serif;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(201,168,105,0.07), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(138,58,58,0.09), transparent 45%);
+  }
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  ::selection{background:var(--gold); color:var(--bg);}
+
+  /* grain texture overlay */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:200; opacity:0.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .topbar{
+    display:flex; justify-content:space-between; padding:10px 6vw;
+    font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:1px;
+    border-bottom:1px solid var(--line); background:var(--bg2); color:var(--gold);
+  }
+
+  nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:24px 6vw; border-bottom:1px solid var(--line);
+    position:sticky; top:0; background:rgba(19,17,16,0.92); backdrop-filter:blur(8px); z-index:50;
+  }
+  .logo{
+    font-family:'Fraunces',serif; font-weight:700; font-size:1.7rem; letter-spacing:0.5px;
+  }
+  .nav-links{display:flex; gap:32px; font-size:0.86rem;}
+  .nav-links a{opacity:0.6; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1; color:var(--gold);}
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    border:1px solid var(--gold); color:var(--gold); padding:9px 16px; font-size:0.8rem;
+    cursor:pointer; background:none; font-family:'Work Sans',sans-serif;
+    transition:all .2s;
+  }
+  .cart-btn:hover{background:var(--gold); color:var(--bg);}
+
+  /* ---- Hero ---- */
+  .hero{
+    display:grid; grid-template-columns:1.1fr 1fr;
+    min-height:82vh; border-bottom:1px solid var(--line);
+  }
+  .hero-text{
+    padding:8vw 5vw; display:flex; flex-direction:column; justify-content:center;
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:0.74rem; letter-spacing:3px;
+    color:var(--gold); margin-bottom:24px; text-transform:uppercase;
+  }
+  .hero h1{
+    font-family:'Fraunces',serif; font-weight:300; font-style:italic;
+    font-size:clamp(2.6rem,6vw,4.8rem); line-height:1.05; max-width:11ch;
+    color:var(--paper);
+  }
+  .hero h1 b{font-weight:700; font-style:normal; color:var(--gold); display:block;}
+  .hero p{
+    margin-top:26px; max-width:38ch; color:var(--paper-dim); line-height:1.7; font-size:1rem;
+  }
+  .hero-cta{
+    margin-top:38px; display:inline-flex; align-items:center; gap:10px;
+    background:var(--gold); color:var(--bg); padding:16px 30px; font-weight:600;
+    font-size:0.9rem; width:fit-content; transition:all .25s;
+  }
+  .hero-cta:hover{background:var(--paper); transform:translateY(-2px);}
+
+  .hero-visual{
+    position:relative; overflow:hidden;
+    background:
+      repeating-linear-gradient(115deg, rgba(201,168,105,0.10) 0 2px, transparent 2px 26px),
+      linear-gradient(150deg, #241f1a, #100e0d 70%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-visual .lookcard{
+    width:66%; aspect-ratio:3/4; border:1px solid rgba(236,228,211,0.18);
+    background:
+      radial-gradient(circle at 30% 20%, rgba(201,168,105,0.18), transparent 55%),
+      linear-gradient(165deg, #2c2620, #17140f);
+    display:flex; flex-direction:column; justify-content:flex-end; padding:22px;
+  }
+  .lookcard .tag{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--gold); letter-spacing:1px;}
+  .lookcard h3{font-family:'Fraunces',serif; font-style:italic; font-size:1.5rem; margin-top:8px;}
+
+  /* ---- Marquee ---- */
+  .marquee{
+    background:var(--gold); color:var(--bg); overflow:hidden;
+    white-space:nowrap; padding:11px 0; border-bottom:1px solid var(--line);
+  }
+  .marquee span{
+    display:inline-block; padding-right:60px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.76rem; letter-spacing:1px; font-weight:500;
+    animation:scroll 24s linear infinite;
+  }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---- Shop section ---- */
+  .shop{padding:90px 5vw; display:grid; grid-template-columns:220px 1fr; gap:50px;}
+  .shop-sidebar{border-right:1px solid var(--line); padding-right:30px;}
+  .shop-sidebar h2{
+    font-family:'Fraunces',serif; font-weight:700; font-size:1.8rem; margin-bottom:30px;
+  }
+  .filters{display:flex; flex-direction:column; gap:4px;}
+  .filter-btn{
+    text-align:left; border:none; padding:11px 0; font-size:0.88rem;
+    background:none; cursor:pointer; font-family:'Work Sans',sans-serif;
+    color:var(--paper-dim); transition:all .2s; border-bottom:1px solid transparent;
+    display:flex; justify-content:space-between;
+  }
+  .filter-btn.active, .filter-btn:hover{color:var(--gold);}
+  .filter-btn.active{border-bottom-color:var(--gold);}
+
+  .product-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:30px 24px;
+  }
+  .product-card{cursor:default;}
+  .product-img{
+    aspect-ratio:3/4; position:relative; overflow:hidden; margin-bottom:16px;
+    display:flex; align-items:flex-end; padding:16px;
+    border:1px solid var(--line);
+  }
+  .product-img .lot{
+    font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--paper-dim);
+    letter-spacing:1px;
+  }
+  .product-tag{
+    position:absolute; top:12px; left:12px;
+    background:rgba(19,17,16,0.75); border:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace; color:var(--gold);
+    font-size:0.66rem; padding:4px 9px;
+  }
+  .quick-add{
+    position:absolute; bottom:0; left:0; right:0;
+    background:var(--gold); color:var(--bg); text-align:center;
+    padding:13px; font-size:0.8rem; font-weight:600; cursor:pointer;
+    transform:translateY(100%); transition:transform .25s;
+    border:none; width:100%; font-family:'Work Sans',sans-serif;
+  }
+  .product-card:hover .quick-add{transform:translateY(0);}
+  .product-info{display:flex; justify-content:space-between; align-items:flex-start;}
+  .product-cat{font-family:'IBM Plex Mono',monospace; font-size:0.66rem; color:var(--paper-dim); text-transform:uppercase; margin-bottom:4px;}
+  .product-name{font-family:'Fraunces',serif; font-size:1.05rem;}
+  .product-price{font-family:'IBM Plex Mono',monospace; font-size:0.9rem; color:var(--gold); white-space:nowrap;}
+
+  /* ---- Cart drawer ---- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.55);
+    opacity:0; pointer-events:none; transition:opacity .3s; z-index:98;
+  }
+  .overlay.show{opacity:1; pointer-events:all;}
+  .cart-drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(420px,92vw);
+    background:var(--bg2); z-index:99; transform:translateX(100%);
+    transition:transform .35s ease; display:flex; flex-direction:column;
+    border-left:1px solid var(--line);
+  }
+  .cart-drawer.show{transform:translateX(0);}
+  .cart-head{
+    padding:26px 28px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .cart-head h3{font-family:'Fraunces',serif; font-size:1.4rem;}
+  .close-cart{background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--paper);}
+  .cart-items{flex:1; overflow-y:auto; padding:20px 28px;}
+  .cart-item{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);}
+  .cart-item-img{
+    width:64px; height:80px; flex-shrink:0; border:1px solid var(--line);
+    background:linear-gradient(165deg, #2c2620, #17140f);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-style:italic; color:var(--gold);
+  }
+  .cart-item-info{flex:1;}
+  .cart-item-info h4{font-family:'Fraunces',serif; font-size:0.98rem; margin-bottom:4px;}
+  .cart-item-info p{font-size:0.78rem; color:var(--paper-dim); margin-bottom:8px;}
+  .qty-row{display:flex; align-items:center; gap:10px; font-size:0.85rem;}
+  .qty-row button{
+    width:22px; height:22px; border:1px solid var(--line); background:none; color:var(--paper);
+    cursor:pointer; font-size:0.85rem;
+  }
+  .remove-item{font-size:0.75rem; color:var(--paper-dim); text-decoration:underline; cursor:pointer; margin-left:auto;}
+  .empty-cart{color:var(--paper-dim); text-align:center; padding:60px 0; font-size:0.9rem;}
+  .cart-foot{padding:24px 28px; border-top:1px solid var(--line);}
+  .cart-total-row{display:flex; justify-content:space-between; margin-bottom:18px; font-family:'IBM Plex Mono',monospace;}
+  .checkout-btn{
+    width:100%; background:var(--gold); color:var(--bg); border:none;
+    padding:16px; font-size:0.9rem; font-weight:600; cursor:pointer; font-family:'Work Sans',sans-serif;
+    transition:background .25s;
+  }
+  .checkout-btn:hover{background:var(--paper);}
+  .cart-count{
+    background:var(--wine); color:var(--paper); border-radius:50%;
+    width:17px; height:17px; font-size:0.66rem; display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ---- Editorial strip ---- */
+  .editorial{
+    padding:90px 6vw; border-top:1px solid var(--line);
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  }
+  .editorial blockquote{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:300;
+    font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.4; color:var(--paper);
+  }
+  .editorial blockquote span{color:var(--gold);}
+  .editorial cite{display:block; margin-top:20px; font-size:0.85rem; color:var(--paper-dim); font-style:normal;}
+  .editorial-visual{
+    aspect-ratio:4/3;
+    background:
+      repeating-linear-gradient(70deg, rgba(138,58,58,0.10) 0 2px, transparent 2px 24px),
+      linear-gradient(160deg, #241a17, #120f0d);
+    border:1px solid var(--line);
+  }
+
+  footer{
+    padding:60px 6vw 34px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+  }
+  footer p{font-size:0.82rem; color:var(--paper-dim);}
+  .footer-credit{font-size:0.78rem; color:var(--paper-dim); font-family:'IBM Plex Mono',monospace;}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;}
+    .hero-visual{min-height:340px;}
+    .shop{grid-template-columns:1fr;}
+    .shop-sidebar{border-right:none; border-bottom:1px solid var(--line); padding-right:0; padding-bottom:20px;}
+    .filters{flex-direction:row; flex-wrap:wrap;}
+    .editorial{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>ÜCRETSİZ ÇATDIRILMA · 100 AZN VƏ ÜZƏRİ</span>
+  <span>BAKI, AZƏRBAYCAN</span>
+</div>
+
+<nav>
+  <div class="logo">ModaVia</div>
+  <div class="nav-links">
+    <a href="#kolleksiya">Kolleksiya</a>
+    <a href="#" onclick="return false;">Yeni gələnlər</a>
+    <a href="#" onclick="return false;">Endirimlər</a>
+  </div>
+  <button class="cart-btn" onclick="openCart()">
+    Səbət <span class="cart-count mono" id="cartCount">0</span>
+  </button>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Payız / Qış 2026 Kolleksiyası</div>
+    <h1>Sadəlikdə<br><b>gizlənən zövq</b></h1>
+    <p>Gündəlik geyimi yenidən düşünürük — az, amma dəqiq seçilmiş parçalar, hər fəslə uyğun.</p>
+    <a href="#kolleksiya" class="hero-cta">Kolleksiyaya bax →</a>
+  </div>
+  <div class="hero-visual">
+    <div class="lookcard">
+      <div class="tag">LOOK · 01</div>
+      <h3>Payız Silueti</h3>
+    </div>
+  </div>
+</header>
+
+<div class="marquee">
+  <span>YENİ KOLLEKSİYA HAZIRDIR &nbsp;·&nbsp; 100 AZN ÜZƏRİ ÜCRETSİZ ÇATDIRILMA &nbsp;·&nbsp; 14 GÜN İÇİNDƏ PULSUZ QAYTARMA &nbsp;·&nbsp; YENİ KOLLEKSİYA HAZIRDIR &nbsp;·&nbsp; 100 AZN ÜZƏRİ ÜCRETSİZ ÇATDIRILMA &nbsp;·&nbsp; 14 GÜN İÇİNDƏ PULSUZ QAYTARMA &nbsp;·&nbsp;</span>
+</div>
+
+<section class="shop" id="kolleksiya">
+  <div class="shop-sidebar">
+    <h2>Kataloq</h2>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="editorial">
+  <div>
+    <blockquote>"Geyim <span>kimliyin</span> səssiz dilidir — hər parça bir cümlə deyir."</blockquote>
+    <cite>— ModaVia Redaksiya Heyəti</cite>
+  </div>
+  <div class="editorial-visual"></div>
+</section>
+
+<footer>
+  <div>
+    <div class="logo" style="font-size:1.2rem;">ModaVia</div>
+    <p>© 2026 Bütün hüquqlar qorunur.</p>
+  </div>
+  <div class="footer-credit">Made by Təbriz Hüseynli</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Səbətiniz</h3>
+    <button class="close-cart" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total-row"><span>Cəmi</span><span id="cartTotal">0 AZN</span></div>
+    <button class="checkout-btn" onclick="checkout()">Sifarişi tamamla</button>
+  </div>
+</div>
+
+<script>
+  const products = [
+    {id:1, ad:"Yun trençkot", kateqoriya:"Üst geyim", qiymet:189},
+    {id:2, ad:"Boğazlı triko", kateqoriya:"Triko", qiymet:59},
+    {id:3, ad:"Yüksək bel şalvar", kateqoriya:"Alt geyim", qiymet:79},
+    {id:4, ad:"Keten köynək", kateqoriya:"Köynək", qiymet:65},
+    {id:5, ad:"Uzun palto", kateqoriya:"Üst geyim", qiymet:225},
+    {id:6, ad:"Midi ətək", kateqoriya:"Alt geyim", qiymet:69},
+    {id:7, ad:"Kaşmir sviter", kateqoriya:"Triko", qiymet:135},
+    {id:8, ad:"İpək köynək", kateqoriya:"Köynək", qiymet:99},
+  ];
+
+  const API_URL = "http://127.0.0.1:8000";
+  let aktivKateqoriya = "Hamısı";
+  let cart = [];
+  let serverMehsullar = [];
+
+  async function mehsullariYukle(){
+    try{
+      const res = await fetch(`${API_URL}/mehsullar/`);
+      const data = await res.json();
+      return data.mehsullar.map(m => ({id:m.id, ad:m.ad, kateqoriya:m.kateqoriya_adi, qiymet:m.qiymet}));
+    }catch(err){
+      console.warn("Server ilə əlaqə qurulmadı, nümunə data göstərilir.", err);
+      return products;
+    }
+  }
+
+  function renderFilters(){
+    const filtersEl = document.getElementById('filters');
+    filtersEl.innerHTML = '';
+    const kateqoriyalar = ["Hamısı", ...new Set(serverMehsullar.map(p => p.kateqoriya))];
+    kateqoriyalar.forEach(k => {
+      const btn = document.createElement('button');
+      btn.className = 'filter-btn' + (k === aktivKateqoriya ? " active" : "");
+      const say = k === "Hamısı" ? serverMehsullar.length : serverMehsullar.filter(p=>p.kateqoriya===k).length;
+      btn.innerHTML = `<span>${k}</span><span class="mono">${say}</span>`;
+      btn.onclick = () => {
+        aktivKateqoriya = k;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts();
+      };
+      filtersEl.appendChild(btn);
+    });
+  }
+
+  function renderProducts(){
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = '';
+    const list = aktivKateqoriya === "Hamısı" ? serverMehsullar : serverMehsullar.filter(p => p.kateqoriya === aktivKateqoriya);
+    list.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-img">
+          <div class="product-tag mono">${p.kateqoriya}</div>
+          <span class="lot">LOT · ${String(p.id).padStart(3,'0')}</span>
+          <button class="quick-add">+ Səbətə əlavə et</button>
+        </div>
+        <div class="product-info">
+          <div>
+            <div class="product-cat">${p.kateqoriya}</div>
+            <div class="product-name">${p.ad}</div>
+          </div>
+          <div class="product-price mono">${p.qiymet} AZN</div>
+        </div>`;
+      card.querySelector('.quick-add').onclick = () => addToCart(p);
+      grid.appendChild(card);
+    });
+  }
+
+  (async function baslat(){
+    serverMehsullar = await mehsullariYukle();
+    renderFilters();
+    renderProducts();
+  })();
+
+  function addToCart(p){
+    const existing = cart.find(c => c.id === p.id);
+    if(existing){ existing.qty++; } else { cart.push({...p, qty:1}); }
+    renderCart();
+    openCart();
+  }
+  function changeQty(id, delta){
+    const item = cart.find(c => c.id === id);
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty <= 0) cart = cart.filter(c => c.id !== id);
+    renderCart();
+  }
+  function removeItem(id){
+    cart = cart.filter(c => c.id !== id);
+    renderCart();
+  }
+  function renderCart(){
+    const itemsEl = document.getElementById('cartItems');
+    const totalQty = cart.reduce((s,c) => s + c.qty, 0);
+    const total = cart.reduce((s,c) => s + c.qty * c.qiymet, 0);
+    document.getElementById('cartCount').textContent = totalQty;
+    document.getElementById('cartTotal').textContent = total + ' AZN';
+
+    if(cart.length === 0){
+      itemsEl.innerHTML = '<div class="empty-cart">Səbətiniz boşdur</div>';
+      return;
+    }
+    itemsEl.innerHTML = '';
+    cart.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML = `
+        <div class="cart-item-img">${c.ad.charAt(0)}</div>
+        <div class="cart-item-info">
+          <h4>${c.ad}</h4>
+          <p>${c.qiymet} AZN</p>
+          <div class="qty-row">
+            <button onclick="changeQty(${c.id},-1)">−</button>
+            <span>${c.qty}</span>
+            <button onclick="changeQty(${c.id},1)">+</button>
+            <span class="remove-item" onclick="removeItem(${c.id})">Sil</span>
+          </div>
+        </div>`;
+      itemsEl.appendChild(row);
+    });
+  }
+  renderCart();
+
+  function openCart(){
+    document.getElementById('cartDrawer').classList.add('show');
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeCart(){
+    document.getElementById('cartDrawer').classList.remove('show');
+    document.getElementById('overlay').classList.remove('show');
+  }
+
+  async function checkout(){
+    if(cart.length === 0) return;
+    const musteri_ad = prompt("Ad Soyad:");
+    if(!musteri_ad) return;
+    const musteri_tel = prompt("Telefon nömrəniz:");
+    if(!musteri_tel) return;
+    const musteri_unvan = prompt("Çatdırılma ünvanı:");
+    if(!musteri_unvan) return;
+
+    const gonderilecekData = {
+      musteri_ad, musteri_tel, musteri_unvan,
+      setirler: cart.map(c => ({mehsul_id: c.id, say: c.qty}))
+    };
+
+    try{
+      const res = await fetch(`${API_URL}/sifarisler/`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(gonderilecekData)
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.detail || "Xəta baş verdi");
+
+      alert(`✓ Sifarişiniz qeydə alındı! Sifariş №${data.sifaris_id}, cəmi: ${data.umumi_qiymet} AZN`);
+      cart = [];
+      renderCart();
+      closeCart();
+      serverMehsullar = await mehsullariYukle();
+      renderProducts();
+    }catch(err){
+      alert("✗ Xəta: " + err.message + " (server işə düşməyibsə, əvvəlcə backend-i başladın)");
+    }
+  }
+</script>
+
+</body>
+</html>
